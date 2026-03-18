@@ -24,12 +24,19 @@ namespace School
         {
             students = new List<Student>();
         }
-        public void FireStudent(int index)
+        public bool FireStudent(string name)
         {
-            if (index < students.Count() && index >= 0)
+            bool temp = false;
+            foreach(Student item in students)
             {
-                students.RemoveAt(index);
+                if(item.name == name)
+                {
+                    students.Remove(item);
+                    return true;
+                }  
+           
             }
+            return false;
         }
         
         public void HireStudent(int index, string name, int birthYear, string gender)
